@@ -4,11 +4,14 @@
  */
 package com.mycompany.smkn;
 
+import java.io.Serializable;
 /**
  *
  * @author Naila Salsa
  */
-public class Anggota {
+public class Anggota implements Serializable{
+    private static final long serialVersionUID = 1L;
+    
     private String npm;
     private String nama;
 

@@ -28,16 +28,15 @@ public class NovelAudio extends Novel implements DapatDiberiRating, DapatDikelol
 
     @Override
     public void tampilkanInfo() {
-        System.out.println("Jenis: Novel Audio");
-        System.out.println("Judul: " + getJudul());
-        System.out.println("Penulis: " + getPenulis());
-        System.out.println("Genre: " + getGenre());
-        System.out.println("Tahun Terbit: " + getTahunTerbit());
-        System.out.println("Durasi: " + durasiMenit + " menit");
-        System.out.println("Narator: " + narator);
-        System.out.println("Rating: " + rating);
-        System.out.println("Status Dibaca: "
-                + (sudahDibaca ? "Sudah" : "Belum"));
+        System.out.println("Jenis           : Novel Audio");
+        System.out.println("Judul           : " + getJudul());
+        System.out.println("Penulis         : " + getPenulis());
+        System.out.println("Genre           : " + getGenre());
+        System.out.println("Tahun Terbit    : " + getTahunTerbit());
+        System.out.println("Durasi          : " + durasiMenit + " menit");
+        System.out.println("Narator         : " + narator);
+        System.out.println("Rating          : " + rating);
+        System.out.println("Status Dibaca   : " + (sudahDibaca ? "Sudah" : "Belum"));
     }
 
     @Override

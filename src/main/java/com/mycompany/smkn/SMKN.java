@@ -14,9 +14,10 @@ import java.util.Scanner;
 public class SMKN {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-
         Perpustakaan perpusNovel = new Perpustakaan("Koleksi Novel Lavender");
+        
         perpusNovel.bukaPerpustakaan();
+        perpusNovel.muatDataDariFile();
 
         boolean isRunning = true;
 
@@ -25,14 +26,15 @@ public class SMKN {
         System.out.println("=============================================");
 
         while (isRunning) {
-            System.out.println("\nMenu Utama:");
+            System.out.println("\n===== MENU UTAMA SMKN =====");
             System.out.println("1. Tambah Koleksi Novel");
             System.out.println("2. Lihat Daftar Koleksi Novel");
             System.out.println("3. Cari Novel");
             System.out.println("4. Manajemen Anggota");
-            System.out.println("5. Peminjaman Novel (Demo Association)");
-            System.out.println("6. Keluar");
-            System.out.print("Pilih Menu (1-6): ");
+            System.out.println("5. Peminjaman Novel");
+            System.out.println("6. Baca File Log Transaksi");
+            System.out.println("7. Simpan & Keluar"); 
+            System.out.print("Pilih Menu (1-7): ");
 
             try {
                 int pilihan = scanner.nextInt();
@@ -205,7 +207,13 @@ public class SMKN {
                     }
 
                     case 6 -> {
-                        System.out.println("Terima kasih telah menggunakan SMKN!");
+                        perpusNovel.bacaLogTransaksi();                                              
+                    }
+                    
+                    case 7 -> {
+                        System.out.println("Menyimpan data novel dan anggota ke file....");
+                        perpusNovel.simpanDataKeFile();
+                        System.out.println("Terima kasih telah menggunakan SMKN.");
                         isRunning = false;
                     }
 

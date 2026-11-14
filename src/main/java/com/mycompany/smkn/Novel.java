@@ -4,11 +4,14 @@
  */
 package com.mycompany.smkn;
 
+import java.io.Serializable;
 /**
  *
  * @author Naila Salsa
  */
-public abstract class Novel {
+public abstract class Novel implements Serializable{
+    private static final long serialVersionUID = 1L;
+    
     private String judul;
     private String penulis;
     private String genre;

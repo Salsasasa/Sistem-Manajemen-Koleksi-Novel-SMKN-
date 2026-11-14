@@ -4,8 +4,11 @@
  */
 package com.mycompany.smkn;
 
+import java.io.*;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Scanner;
+
 /**
  *
  * @author Naila Salsa
@@ -16,6 +19,72 @@ public class Perpustakaan {
 
     private ArrayList<Novel> daftarNovel;
     private HashMap<String, Anggota> dataAnggota;
+    
+    public void simpanDataKeFile() {
+        try {
+            FileOutputStream fileKeluar = new FileOutputStream("dataSMKN.dat");
+            ObjectOutputStream mesinPembeku = new ObjectOutputStream(fileKeluar);
+
+            mesinPembeku.writeObject(this.daftarNovel);
+            mesinPembeku.writeObject(this.dataAnggota);
+
+            mesinPembeku.close();
+            System.out.println("~> [SYSTEM LOG] Seluruh data novel dan anggota berhasil disimpan!");
+        } catch (IOException e) {
+            System.out.println("~> [SYSTEM ERROR] Gagal menyimpan data: " + e.getMessage());
+        }
+    }
+    
+    @SuppressWarnings("unchecked")
+    public void muatDataDariFile() {
+        try {
+            File cekFile = new File("dataSMKN.dat");
+            if (!cekFile.exists()) {
+                System.out.println("Belum ada data tersimpan.");
+                return;
+            }
+
+            FileInputStream fileMasuk = new FileInputStream(cekFile);
+            ObjectInputStream mesinPembangkit = new ObjectInputStream(fileMasuk);
+
+            this.daftarNovel = (ArrayList<Novel>) mesinPembangkit.readObject();
+            this.dataAnggota = (HashMap<String, Anggota>) mesinPembangkit.readObject();
+            mesinPembangkit.close();
+
+            Novel.totalNovelBerhasilDibuat = this.daftarNovel.size();
+
+            System.out.println("[SYSTEM LOG] Data novel dan anggota berhasil dimuat ulang.");
+
+        } catch (IOException e) {
+            System.out.println("[SYSTEM ERROR] Gagal memuat data: " + e.getMessage());
+        } catch (ClassNotFoundException e) {
+            System.out.println("[SYSTEM ERROR] Class tidak ditemukan: " + e.getMessage());
+        }
+    }
+    
+    public void bacaLogTransaksi() {
+        try {
+            System.out.println("\n=== RIWAYAT LOG TRANSAKSI ===");
+            File fileLog = new File("log_transaksi.txt");
+            if (!fileLog.exists()) {System.out.println("Belum ada log transaksi SMKN.");
+                return;
+            }
+
+            Scanner mesinBaca = new Scanner(fileLog);
+            if (!mesinBaca.hasNextLine()) {
+                System.out.println("File log transaksi masih kosong.");
+            }
+
+            while (mesinBaca.hasNextLine()) {
+                System.out.println(mesinBaca.nextLine());
+            }
+
+            mesinBaca.close();
+
+        } catch (FileNotFoundException e) {
+            System.out.println("Gagal membuka file log transaksi.");
+        }
+    }
 
     public Perpustakaan(String namaPerpustakaan) {
         this.namaPerpustakaan = namaPerpustakaan;
