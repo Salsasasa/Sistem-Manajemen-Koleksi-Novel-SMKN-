@@ -61,6 +61,22 @@ public class NovelDigital extends Novel implements DapatDiberiRating, DapatDikel
     }
     
     @Override
+    public String getInfoTeks() {
+        return super.getInfoTeks() +
+            String.format(
+                "Jenis          : Novel Digital\n" +
+                "Format File    : %s\n" +
+                "Ukuran File    : %.2f MB\n" +
+                "Rating         : %.1f\n" +
+                "Status Baca    : %s\n",
+                this.formatFile,
+                this.ukuranFile,
+                this.rating,
+                this.sudahDibaca ? "Sudah Dibaca" : "Belum Dibaca"
+            );
+    }
+    
+    @Override
     public void beriRating(double rating) {
         if (rating >= 1 && rating <= 5) {
             this.rating = rating;

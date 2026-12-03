@@ -82,6 +82,16 @@ public abstract class Novel implements Serializable{
     // method yang akan di override subclass
     public abstract void tampilkanInfo();
     
+    public String getInfoTeks() {
+        return String.format(
+            "Judul          : %s\n" + "Penulis        : %s\n" + "Genre          : %s\n" + "Tahun Terbit   : %d\n",
+            this.judul,
+            this.penulis,
+            this.genre,
+            this.tahunTerbit
+        );
+    }
+    
     public void tampilkanKategori() {
         System.out.println("Kategori: Koleksi Novel");
     }

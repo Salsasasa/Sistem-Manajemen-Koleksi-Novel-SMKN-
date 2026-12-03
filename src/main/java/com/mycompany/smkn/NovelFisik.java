@@ -65,6 +65,22 @@ public class NovelFisik extends Novel implements DapatDiberiRating, DapatDikelol
     }
     
     @Override
+    public String getInfoTeks() {
+        return super.getInfoTeks() +
+            String.format(
+                "Jenis          : Novel Fisik\n" +
+                "Jumlah Halaman : %d\n" +
+                "Kondisi        : %s\n" +
+                "Rating         : %.1f\n" +
+                "Status Baca    : %s\n",
+                this.jumlahHalaman,
+                this.kondisi,
+                this.rating,
+                this.sudahDibaca ? "Sudah Dibaca" : "Belum Dibaca"
+            );
+    }
+    
+    @Override
     public void beriRating(double rating) {
         if (rating >= 1 && rating <= 5) {
             this.rating = rating;

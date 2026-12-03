@@ -20,6 +20,58 @@ public class Perpustakaan {
     private ArrayList<Novel> daftarNovel;
     private HashMap<String, Anggota> dataAnggota;
     
+    public String getNamaPerpustakaan() {
+    return this.namaPerpustakaan;
+    }
+    
+    public int getJumlahAnggota() {
+    return this.dataAnggota.size();
+    }
+    
+    // Mengembalikan seluruh daftar novel sebagai String untuk ditampilkan di GUI
+    public String getSemuaNovelTeks() {
+        if (daftarNovel.isEmpty()) {
+            return "Belum ada novel yang tersimpan di perpustakaan.";
+        }
+
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < daftarNovel.size(); i++) {
+            sb.append(i + 1).append(". ")
+            .append(daftarNovel.get(i).getInfoTeks())
+            .append("\n");
+        }
+
+        return sb.toString();
+    }
+    
+    // Pencarian real-time (Live Search) untuk KeyEvent di GUI
+    public String cariNovelLiveTeks(String kataKunci) {
+        if (kataKunci == null || kataKunci.trim().isEmpty()) {
+            return getSemuaNovelTeks();
+        }
+
+        StringBuilder sb = new StringBuilder();
+        int nomor = 1;
+
+        for (Novel novel : daftarNovel) {
+            if (novel.getJudul().toLowerCase()
+                    .contains(kataKunci.trim().toLowerCase())) {
+
+                sb.append(nomor++).append(". ")
+                .append(novel.getInfoTeks())
+                .append("\n");
+            }
+        }
+
+        if (sb.length() == 0) {
+            return "Tidak ada novel yang cocok dengan kata kunci: \""
+                    + kataKunci + "\"";
+        }
+
+        return sb.toString();
+    }
+    
     public void simpanDataKeFile() {
         try {
             FileOutputStream fileKeluar = new FileOutputStream("dataSMKN.dat");

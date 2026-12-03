@@ -38,6 +38,22 @@ public class NovelAudio extends Novel implements DapatDiberiRating, DapatDikelol
         System.out.println("Rating          : " + rating);
         System.out.println("Status Dibaca   : " + (sudahDibaca ? "Sudah" : "Belum"));
     }
+    
+    @Override
+    public String getInfoTeks() {
+        return super.getInfoTeks() +
+            String.format(
+                "Jenis          : Novel Audio\n" +
+                "Durasi         : %d menit\n" +
+                "Narator        : %s\n" +
+                "Rating         : %.1f\n" +
+                "Status Baca    : %s\n",
+                this.durasiMenit,
+                this.narator,
+                this.rating,
+                this.sudahDibaca ? "Sudah Dibaca" : "Belum Dibaca"
+            );
+    }
 
     @Override
     public void beriRating(double rating) {
