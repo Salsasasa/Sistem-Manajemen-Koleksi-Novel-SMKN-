@@ -4,13 +4,23 @@
 
 package com.mycompany.smkn;
 
+import java.io.IOException;
+import java.net.URL;
 import javafx.application.Application;
-import javafx.stage.Stage;
+import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.layout.*;
-import javafx.scene.control.*;
-import javafx.geometry.*;
-import javafx.scene.input.KeyEvent;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 /**
  *
@@ -27,413 +37,272 @@ public class SMKN extends Application {
 
     private TextField fieldUsername;
     private PasswordField fieldPassword;
-    private TextField fieldCari;
-    private TextArea areaDaftarNovel;
-
-    private Label labelJumlah;
     private Label labelPesan;
 
     @Override
     public void start(Stage primaryStage) {
-
         stageUtama = primaryStage;
 
         // Membuat objek perpustakaan
         perpusNovel = new Perpustakaan("Koleksi Novel Lavender");
-
-        // Memuat data dari file
         perpusNovel.bukaPerpustakaan();
-        perpusNovel.muatDataDariFile();
 
-        
         // Menambahkan data contoh jika koleksi masih kosong
         if (perpusNovel.getJumlahNovel() == 0) {
-
             try {
                 perpusNovel.tambahNovel(
-                    new NovelFisik("Laskar Pelangi", "Andrea Hirata", "Fiksi", 2005, 529, "Baik")
+                        new NovelFisik(
+                                "Laskar Pelangi",
+                                "Andrea Hirata",
+                                "Fiksi",
+                                2005,
+                                529,
+                                "Baik"
+                        )
                 );
 
                 perpusNovel.tambahNovel(
-                    new NovelDigital("Bumi", "Tere Liye", "Fantasi", 2014, "PDF", 5.5)
+                        new NovelDigital(
+                                "Bumi",
+                                "Tere Liye",
+                                "Fantasi",
+                                2014,
+                                "PDF",
+                                5.5
+                        )
                 );
 
                 perpusNovel.tambahNovel(
-                    new NovelAudio("Negeri 5 Menara", "Ahmad Fuadi", "Inspiratif", 2009, 300, "Narator SMKN")
+                        new NovelAudio(
+                                "Negeri 5 Menara",
+                                "Ahmad Fuadi",
+                                "Inspiratif",
+                                2009,
+                                300,
+                                "Narator SMKN"
+                        )
                 );
 
                 perpusNovel.simpanDataKeFile();
-
             } catch (Exception e) {
                 System.out.println(
-                    "Gagal menambahkan data novel: " + e.getMessage()
+                        "Gagal menambahkan data novel: "
+                        + e.getMessage()
                 );
             }
         }
 
-
-        // Membuat dua Scene
+        // Membuat halaman login
         buatSceneLogin();
-        buatSceneDashboard();
 
-        // Pengaturan Stage
-        stageUtama.setTitle("SMKN - Sistem Manajemen Koleksi Novel");
-        stageUtama.setMinWidth(700);
-        stageUtama.setMinHeight(500);
+        // Pengaturan Stage Login
+        stageUtama.setTitle("SMKN - Login Petugas");
         stageUtama.setScene(sceneLogin);
+        stageUtama.setWidth(760);
+        stageUtama.setHeight(540);
+        stageUtama.setMinWidth(680);
+        stageUtama.setMinHeight(480);
         stageUtama.setResizable(false);
         stageUtama.centerOnScreen();
 
         // Menyimpan data ketika aplikasi ditutup
-        stageUtama.setOnCloseRequest(event -> {
-            perpusNovel.simpanDataKeFile();
-        });
+        stageUtama.setOnCloseRequest(event -> perpusNovel.simpanDataKeFile());
 
         stageUtama.show();
     }
 
     // =================================
-    // SCENE 1: LOGIN
+    // SCENE LOGIN (GAYA SMART LIBRARY)
     // =================================
-    private void buatSceneLogin() {
 
-        Label labelJudul = new Label("SMKN");
+    private void buatSceneLogin() {
+        Label labelJudul = new Label("SMKN KOLEKSI NOVEL");
         labelJudul.setStyle(
-            "-fx-font-size: 28px; -fx-font-weight: bold;"
+                "-fx-font-size: 26px; "
+                + "-fx-font-weight: bold; "
+                + "-fx-text-fill: #1f3a5f;"
         );
 
         Label labelSubjudul = new Label(
-            "Sistem Manajemen Koleksi Novel"
+                "Silakan login menggunakan akun petugas (admin / 1234)"
+        );
+        labelSubjudul.setStyle(
+                "-fx-font-size: 14px; "
+                + "-fx-text-fill: #334155;"
         );
 
-        Label labelUsername = new Label("Username");
-        Label labelPassword = new Label("Password");
+        Label labelUsername = new Label("Username:");
+        labelUsername.setStyle("-fx-font-size: 14px; -fx-text-fill: #1e293b;");
+
+        Label labelPassword = new Label("Password:");
+        labelPassword.setStyle("-fx-font-size: 14px; -fx-text-fill: #1e293b;");
 
         fieldUsername = new TextField();
-        fieldUsername.setPromptText("Masukkan username");
+        fieldUsername.setPromptText("Masukkan username...");
+        fieldUsername.setPrefWidth(270);
+        fieldUsername.setStyle("-fx-font-size: 13px; -fx-padding: 7 10;");
 
         fieldPassword = new PasswordField();
-        fieldPassword.setPromptText("Masukkan password");
+        fieldPassword.setPromptText("Masukkan password...");
+        fieldPassword.setPrefWidth(270);
+        fieldPassword.setStyle("-fx-font-size: 13px; -fx-padding: 7 10;");
 
         Button tombolMasuk = new Button("Masuk");
+        tombolMasuk.setPrefWidth(120);
+        tombolMasuk.setPrefHeight(36);
+        tombolMasuk.setStyle(
+                "-fx-background-color: #1d6fe8; "
+                + "-fx-text-fill: white; "
+                + "-fx-font-size: 14px; "
+                + "-fx-font-weight: bold; "
+                + "-fx-background-radius: 5;"
+        );
+
+        Button tombolReset = new Button("Reset");
+        tombolReset.setPrefWidth(120);
+        tombolReset.setPrefHeight(36);
+        tombolReset.setStyle(
+                "-fx-background-color: #e2e8f0; "
+                + "-fx-text-fill: #1e293b; "
+                + "-fx-font-size: 14px; "
+                + "-fx-background-radius: 5;"
+        );
 
         labelPesan = new Label();
+        labelPesan.setStyle("-fx-text-fill: #dc2626; -fx-font-size: 12px;");
 
-        // Layout GridPane
+        Label labelTips = new Label("Tips: Tekan Enter untuk masuk, atau ESC untuk reset form.");
+        labelTips.setStyle("-fx-text-fill: #64748b; -fx-font-size: 12px;");
+
         GridPane formLogin = new GridPane();
-        formLogin.setHgap(10);
-        formLogin.setVgap(12);
+        formLogin.setHgap(14);
+        formLogin.setVgap(14);
         formLogin.setAlignment(Pos.CENTER);
 
         formLogin.add(labelUsername, 0, 0);
         formLogin.add(fieldUsername, 1, 0);
-
         formLogin.add(labelPassword, 0, 1);
         formLogin.add(fieldPassword, 1, 1);
 
-        // ActionEvent: tombol masuk
-        tombolMasuk.setOnAction(event -> {
+        HBox barisTombol = new HBox(14, tombolMasuk, tombolReset);
+        barisTombol.setAlignment(Pos.CENTER);
 
-            if (fieldUsername.getText().isEmpty()
-                    || fieldPassword.getText().isEmpty()) {
+        Runnable aksiMasuk = () -> {
+            String username = fieldUsername.getText().trim();
+            String password = fieldPassword.getText();
 
-                labelPesan.setText(
-                    "Username dan password harus diisi!"
-                );
-
+            if (username.isEmpty() || password.isEmpty()) {
+                labelPesan.setText("Username dan password harus diisi!");
             } else {
+                labelPesan.setText("");
+                bukaDashboard(username);
+            }
+        };
 
-                stageUtama.setTitle("SMKN - Dashboard");
-                stageUtama.setScene(sceneDashboard);
-                stageUtama.setResizable(true);
+        Runnable aksiReset = () -> {
+            fieldUsername.clear();
+            fieldPassword.clear();
+            labelPesan.setText("");
+            fieldUsername.requestFocus();
+        };
 
-                tampilkanSemuaNovel();
-                perbaruiJumlahNovel();
+        tombolMasuk.setOnAction(event -> aksiMasuk.run());
+        tombolReset.setOnAction(event -> aksiReset.run());
+
+        VBox layoutLogin = new VBox(
+                18,
+                labelJudul,
+                labelSubjudul,
+                formLogin,
+                barisTombol,
+                labelPesan,
+                labelTips
+        );
+        layoutLogin.setAlignment(Pos.CENTER);
+        layoutLogin.setPadding(new Insets(36));
+        layoutLogin.setStyle("-fx-background-color: #f8fafc;");
+
+        layoutLogin.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) {
+                aksiMasuk.run();
+                event.consume();
+            } else if (event.getCode() == KeyCode.ESCAPE) {
+                aksiReset.run();
+                event.consume();
             }
         });
 
-        // MouseEvent: efek hover tombol
-        tombolMasuk.setOnMouseEntered(event -> {
-            tombolMasuk.setStyle(
-                "-fx-background-color: #b69acb;"
-            );
-        });
-
-        tombolMasuk.setOnMouseExited(event -> {
-            tombolMasuk.setStyle("");
-        });
-
-        // Layout VBox
-        VBox layoutLogin = new VBox(
-            15,
-            labelJudul,
-            labelSubjudul,
-            formLogin,
-            tombolMasuk,
-            labelPesan
-        );
-
-        layoutLogin.setAlignment(Pos.CENTER);
-        layoutLogin.setPadding(new Insets(30));
-
-        sceneLogin = new Scene(layoutLogin, 800, 550);
+        sceneLogin = new Scene(layoutLogin, 760, 540);
     }
 
     // =================================
-    // SCENE 2: DASHBOARD
+    // MEMBUKA DASHBOARD DENGAN FXML
     // =================================
-    private void buatSceneDashboard() {
 
-        Label labelJudul = new Label(
-            "Dashboard Koleksi Novel"
-        );
-
-        labelJudul.setStyle(
-            "-fx-font-size: 22px; -fx-font-weight: bold;"
-        );
-
-        labelJumlah = new Label();
-
-        fieldCari = new TextField();
-        fieldCari.setPromptText("Cari judul novel...");
-
-        areaDaftarNovel = new TextArea();
-        areaDaftarNovel.setEditable(false);
-        areaDaftarNovel.setWrapText(true);
-
-        Button tombolRefresh = new Button("Refresh");
-        Button tombolSimpan = new Button("Simpan Data");
-        Button tombolKeluar = new Button("Keluar");
-
-        Label labelStatus = new Label(
-            "Selamat datang di Dashboard SMKN."
-        );
-
-        // Layout HBox bagian atas
-        HBox bagianAtas = new HBox(
-            15,
-            labelJudul,
-            labelJumlah
-        );
-
-        bagianAtas.setAlignment(Pos.CENTER_LEFT);
-        bagianAtas.setPadding(new Insets(15));
-
-        // Layout VBox bagian pencarian
-        VBox bagianPencarian = new VBox(
-            10,
-            new Label("Pencarian Novel"),
-            fieldCari
-        );
-
-        bagianPencarian.setPadding(new Insets(15));
-        bagianPencarian.setPrefWidth(230);
-
-        // ActionEvent: tombol refresh
-        tombolRefresh.setOnAction(event -> {
-
-            fieldCari.clear();
-            tampilkanSemuaNovel();
-            perbaruiJumlahNovel();
-
-            labelStatus.setText(
-                "Daftar novel berhasil diperbarui."
+    private void bukaDashboard(String namaPetugas) {
+        try {
+            URL lokasiFXML = SMKN.class.getResource(
+                    "/com/mycompany/smkn/DashboardView.fxml"
             );
-        });
 
-        // ActionEvent: tombol simpan
-        tombolSimpan.setOnAction(event -> {
+            System.out.println("Lokasi FXML: " + lokasiFXML);
 
-            perpusNovel.simpanDataKeFile();
-
-            labelStatus.setText(
-                "Data berhasil disimpan."
-            );
-        });
-
-        // ActionEvent: tombol keluar
-        tombolKeluar.setOnAction(event -> {
-
-            perpusNovel.simpanDataKeFile();
-
-            stageUtama.setTitle("SMKN - Login");
-            stageUtama.setScene(sceneLogin);
-            stageUtama.setResizable(false);
-            stageUtama.setWidth(800);
-            stageUtama.setHeight(550);
-            stageUtama.centerOnScreen();
-        });
-
-        // KeyEvent: pencarian saat mengetik
-        fieldCari.setOnKeyReleased((KeyEvent event) -> {
-
-            cariNovel(fieldCari.getText());
-
-            labelStatus.setText(
-                "Pencarian: " + fieldCari.getText()
-            );
-        });
-
-        // MouseEvent: double-click daftar novel
-        areaDaftarNovel.setOnMouseClicked(event -> {
-
-            if (event.getClickCount() == 2) {
-
-                fieldCari.clear();
-                tampilkanSemuaNovel();
-
-                labelStatus.setText(
-                    "Daftar novel ditampilkan kembali."
+            if (lokasiFXML == null) {
+                throw new IOException(
+                        "DashboardView.fxml tidak ditemukan. "
+                        + "Periksa lokasi file FXML."
                 );
             }
-        });
 
-        // Layout BorderPane
-        BorderPane layoutDashboard = new BorderPane();
+            FXMLLoader loader = new FXMLLoader(lokasiFXML);
+            Parent root = loader.load();
 
-        layoutDashboard.setTop(bagianAtas);
-        layoutDashboard.setLeft(bagianPencarian);
-        layoutDashboard.setCenter(areaDaftarNovel);
-
-        // Layout HBox bagian bawah
-        HBox bagianBawah = new HBox(
-            10,
-            tombolRefresh,
-            tombolSimpan,
-            tombolKeluar,
-            labelStatus
-        );
-
-        bagianBawah.setAlignment(Pos.CENTER_LEFT);
-        bagianBawah.setPadding(new Insets(15));
-
-        layoutDashboard.setBottom(bagianBawah);
-
-        BorderPane.setMargin(
-            areaDaftarNovel,
-            new Insets(15)
-        );
-
-        sceneDashboard = new Scene(
-            layoutDashboard,
-            900,
-            600
-        );
-    }
-
-    // =================================
-    // MENAMPILKAN SEMUA NOVEL
-    // =================================
-    private void tampilkanSemuaNovel() {
-
-        StringBuilder hasil = new StringBuilder();
-
-        hasil.append("KOLEKSI NOVEL LAVENDER\n");
-        hasil.append("==============================\n\n");
-
-        if (perpusNovel.getJumlahNovel() == 0) {
-
-            hasil.append(
-                "Belum ada novel yang tersimpan."
+            DashboardController controller = loader.getController();
+            controller.initData(
+                    perpusNovel,
+                    namaPetugas,
+                    this::kembaliKeLogin
             );
 
-        } else {
+            sceneDashboard = new Scene(root, 1020, 700);
 
-            for (int i = 0;
-                    i < perpusNovel.getJumlahNovel();
-                    i++) {
+            stageUtama.setTitle("SMKN - Dashboard Utama");
+            stageUtama.setScene(sceneDashboard);
+            stageUtama.setResizable(true);
+            stageUtama.centerOnScreen();
 
-                Novel novel = perpusNovel.getNovelInt(i);
-
-                hasil.append("Nomor: ")
-                    .append(i + 1)
-                    .append("\n");
-
-                hasil.append("Judul: ")
-                    .append(novel.getJudul())
-                    .append("\n");
-
-                hasil.append("Penulis: ")
-                    .append(novel.getPenulis())
-                    .append("\n");
-
-                hasil.append("Genre: ")
-                    .append(novel.getGenre())
-                    .append("\n");
-
-                hasil.append("Tahun Terbit: ")
-                    .append(novel.getTahunTerbit())
-                    .append("\n");
-
-                hasil.append("------------------------------\n");
-            }
-        }
-
-        areaDaftarNovel.setText(hasil.toString());
-    }
-
-    // =================================
-    // PENCARIAN NOVEL
-    // =================================
-    private void cariNovel(String kataKunci) {
-
-        StringBuilder hasil = new StringBuilder();
-
-        for (int i = 0;
-                i < perpusNovel.getJumlahNovel();
-                i++) {
-
-            Novel novel = perpusNovel.getNovelInt(i);
-
-            if (novel.getJudul()
-                    .toLowerCase()
-                    .contains(kataKunci.toLowerCase())) {
-
-                hasil.append("Judul: ")
-                    .append(novel.getJudul())
-                    .append("\n");
-
-                hasil.append("Penulis: ")
-                    .append(novel.getPenulis())
-                    .append("\n");
-
-                hasil.append("Genre: ")
-                    .append(novel.getGenre())
-                    .append("\n");
-
-                hasil.append("Tahun Terbit: ")
-                    .append(novel.getTahunTerbit())
-                    .append("\n");
-
-                hasil.append("------------------------------\n");
-            }
-        }
-
-        if (hasil.length() == 0) {
-
-            areaDaftarNovel.setText(
-                "Novel tidak ditemukan."
+        } catch (Exception e) {
+            DialogHelper.tampilkanError(
+                    "Kesalahan Dashboard",
+                    "Dashboard gagal dibuka.\nTerjadi kesalahan saat memuat FXML:\n"
+                    + e.getMessage()
             );
-
-        } else {
-
-            areaDaftarNovel.setText(hasil.toString());
+            e.printStackTrace();
         }
     }
 
     // =================================
-    // MEMPERBARUI JUMLAH NOVEL
+    // KEMBALI KE LOGIN
     // =================================
-    private void perbaruiJumlahNovel() {
 
-        labelJumlah.setText(
-            "Jumlah Novel: " + perpusNovel.getJumlahNovel()
-        );
+    private void kembaliKeLogin() {
+        perpusNovel.simpanDataKeFile();
+
+        stageUtama.setTitle("SMKN - Login Petugas");
+        stageUtama.setScene(sceneLogin);
+        stageUtama.setResizable(false);
+        stageUtama.setWidth(760);
+        stageUtama.setHeight(540);
+        stageUtama.centerOnScreen();
+
+        fieldPassword.clear();
+        labelPesan.setText("");
     }
 
     // =================================
     // MAIN
     // =================================
+
     public static void main(String[] args) {
         launch(args);
     }

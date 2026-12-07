@@ -19,177 +19,176 @@ public class Perpustakaan {
 
     private ArrayList<Novel> daftarNovel;
     private HashMap<String, Anggota> dataAnggota;
-    
-    public String getNamaPerpustakaan() {
-    return this.namaPerpustakaan;
-    }
-    
-    public int getJumlahAnggota() {
-    return this.dataAnggota.size();
-    }
-    
-    // Mengembalikan seluruh daftar novel sebagai String untuk ditampilkan di GUI
-    public String getSemuaNovelTeks() {
-        if (daftarNovel.isEmpty()) {
-            return "Belum ada novel yang tersimpan di perpustakaan.";
-        }
 
-        StringBuilder sb = new StringBuilder();
+    private static final String FILE_DATA = "dataSMKN.dat";
+    private static final String FILE_LOG = "log_transaksi.txt";
 
-        for (int i = 0; i < daftarNovel.size(); i++) {
-            sb.append(i + 1).append(". ")
-            .append(daftarNovel.get(i).getInfoTeks())
-            .append("\n");
-        }
-
-        return sb.toString();
-    }
-    
-    // Pencarian real-time (Live Search) untuk KeyEvent di GUI
-    public String cariNovelLiveTeks(String kataKunci) {
-        if (kataKunci == null || kataKunci.trim().isEmpty()) {
-            return getSemuaNovelTeks();
-        }
-
-        StringBuilder sb = new StringBuilder();
-        int nomor = 1;
-
-        for (Novel novel : daftarNovel) {
-            if (novel.getJudul().toLowerCase()
-                    .contains(kataKunci.trim().toLowerCase())) {
-
-                sb.append(nomor++).append(". ")
-                .append(novel.getInfoTeks())
-                .append("\n");
-            }
-        }
-
-        if (sb.length() == 0) {
-            return "Tidak ada novel yang cocok dengan kata kunci: \""
-                    + kataKunci + "\"";
-        }
-
-        return sb.toString();
-    }
-    
-    public void simpanDataKeFile() {
-        try {
-            FileOutputStream fileKeluar = new FileOutputStream("dataSMKN.dat");
-            ObjectOutputStream mesinPembeku = new ObjectOutputStream(fileKeluar);
-
-            mesinPembeku.writeObject(this.daftarNovel);
-            mesinPembeku.writeObject(this.dataAnggota);
-
-            mesinPembeku.close();
-            System.out.println("~> [SYSTEM LOG] Seluruh data novel dan anggota berhasil disimpan!");
-        } catch (IOException e) {
-            System.out.println("~> [SYSTEM ERROR] Gagal menyimpan data: " + e.getMessage());
-        }
-    }
-    
-    @SuppressWarnings("unchecked")
-    public void muatDataDariFile() {
-        try {
-            File cekFile = new File("dataSMKN.dat");
-            if (!cekFile.exists()) {
-                System.out.println("Belum ada data tersimpan.");
-                return;
-            }
-
-            FileInputStream fileMasuk = new FileInputStream(cekFile);
-            ObjectInputStream mesinPembangkit = new ObjectInputStream(fileMasuk);
-
-            this.daftarNovel = (ArrayList<Novel>) mesinPembangkit.readObject();
-            this.dataAnggota = (HashMap<String, Anggota>) mesinPembangkit.readObject();
-            mesinPembangkit.close();
-
-            Novel.totalNovelBerhasilDibuat = this.daftarNovel.size();
-
-            System.out.println("[SYSTEM LOG] Data novel dan anggota berhasil dimuat ulang.");
-
-        } catch (IOException e) {
-            System.out.println("[SYSTEM ERROR] Gagal memuat data: " + e.getMessage());
-        } catch (ClassNotFoundException e) {
-            System.out.println("[SYSTEM ERROR] Class tidak ditemukan: " + e.getMessage());
-        }
-    }
-    
-    public void bacaLogTransaksi() {
-        try {
-            System.out.println("\n=== RIWAYAT LOG TRANSAKSI ===");
-            File fileLog = new File("log_transaksi.txt");
-            if (!fileLog.exists()) {System.out.println("Belum ada log transaksi SMKN.");
-                return;
-            }
-
-            Scanner mesinBaca = new Scanner(fileLog);
-            if (!mesinBaca.hasNextLine()) {
-                System.out.println("File log transaksi masih kosong.");
-            }
-
-            while (mesinBaca.hasNextLine()) {
-                System.out.println(mesinBaca.nextLine());
-            }
-
-            mesinBaca.close();
-
-        } catch (FileNotFoundException e) {
-            System.out.println("Gagal membuka file log transaksi.");
-        }
-    }
-
+    // Constructor
     public Perpustakaan(String namaPerpustakaan) {
         this.namaPerpustakaan = namaPerpustakaan;
+        this.ruangBaca = new RuangBaca("Ruang Baca Utama", 30);
 
-        this.ruangBaca = new RuangBaca("Ruang Baca Novel", 20);
+        daftarNovel = new ArrayList<>();
+        dataAnggota = new HashMap<>();
 
-        this.daftarNovel = new ArrayList<>();
-        this.dataAnggota = new HashMap<>();
+        muatDataDariFile();
     }
 
+    // Membuka perpustakaan
     public void bukaPerpustakaan() {
-        System.out.println("\n=== " + namaPerpustakaan + " ===");
+        System.out.println("================================");
+        System.out.println("  " + namaPerpustakaan);
+        System.out.println("================================");
         System.out.println("Perpustakaan berhasil dibuka.");
-
-        System.out.println("\nInformasi Ruang Baca:");
-        ruangBaca.tampilkanInfo();
     }
 
+    // Mengambil nama perpustakaan
+    public String getNamaPerpustakaan() {
+        return namaPerpustakaan;
+    }
+
+    // Mengambil jumlah novel
+    public int getJumlahNovel() {
+        return daftarNovel.size();
+    }
+
+    // Mengambil jumlah anggota
+    public int getJumlahAnggota() {
+        return dataAnggota.size();
+    }
+
+    // Menambahkan novel
     public void tambahNovel(Novel novel) {
-        daftarNovel.add(novel);
-        System.out.println("Novel berhasil ditambahkan.");
+        if (novel != null) {
+            daftarNovel.add(novel);
+            System.out.println("Novel berhasil ditambahkan.");
+        }
     }
 
-    public void lihatSemuaNovel() {
-        System.out.println("\n=== DAFTAR KOLEKSI NOVEL ===");
+    // Mengambil novel berdasarkan indeks
+    public Novel getNovelInt(int index) {
+        if (index >= 0 && index < daftarNovel.size()) {
+            return daftarNovel.get(index);
+        }
+        return null;
+    }
 
+    // Mengambil seluruh daftar novel
+    public ArrayList<Novel> getDaftarNovel() {
+        return daftarNovel;
+    }
+
+    // Menampilkan seluruh novel melalui console
+    public void lihatSemuaNovel() {
         if (daftarNovel.isEmpty()) {
-            System.out.println("Belum ada novel yang tersimpan.");
+            System.out.println("Belum ada novel yang terdaftar.");
             return;
         }
 
         for (int i = 0; i < daftarNovel.size(); i++) {
             System.out.println("\nNovel ke-" + (i + 1));
-            daftarNovel.get(i).tampilkanInfo();
+            System.out.println(daftarNovel.get(i).getInfoTeks());
         }
     }
 
-    public void tambahAnggota(Anggota anggota) {
-        dataAnggota.put(anggota.getNpm(), anggota);
-        System.out.println("Anggota berhasil ditambahkan.");
+    // Mengambil seluruh informasi novel untuk GUI
+    public String getSemuaNovelTeks() {
+        if (daftarNovel.isEmpty()) {
+            return "Belum ada novel yang terdaftar.";
+        }
+
+        StringBuilder hasil = new StringBuilder();
+
+        for (int i = 0; i < daftarNovel.size(); i++) {
+            hasil.append(i + 1)
+                    .append(". ")
+                    .append(daftarNovel.get(i).getInfoTeks())
+                    .append("\n\n");
+        }
+
+        return hasil.toString();
     }
 
+    // Pencarian novel secara langsung
+    public String cariNovelLiveTeks(String kataKunci) {
+        StringBuilder hasil = new StringBuilder();
+
+        if (kataKunci == null || kataKunci.trim().isEmpty()) {
+            return getSemuaNovelTeks();
+        }
+
+        for (Novel novel : daftarNovel) {
+            if (novel.getJudul().toLowerCase()
+                    .contains(kataKunci.toLowerCase())
+                    || novel.getPenulis().toLowerCase()
+                    .contains(kataKunci.toLowerCase())) {
+
+                hasil.append(novel.getInfoTeks())
+                        .append("\n\n");
+            }
+        }
+
+        if (hasil.length() == 0) {
+            return "Novel tidak ditemukan.";
+        }
+
+        return hasil.toString();
+    }
+
+    // Mencari novel berdasarkan judul
+    public Novel cariNovel(String judul) {
+        if (judul == null) {
+            return null;
+        }
+
+        for (Novel novel : daftarNovel) {
+            if (novel.getJudul().equalsIgnoreCase(judul)) {
+                return novel;
+            }
+        }
+
+        return null;
+    }
+
+    // Menghapus novel berdasarkan indeks
+    public boolean hapusNovel(int index) {
+        if (index >= 0 && index < daftarNovel.size()) {
+            daftarNovel.remove(index);
+            return true;
+        }
+
+        return false;
+    }
+
+    // Menambahkan anggota
+    public void tambahAnggota(Anggota anggota) {
+        if (anggota != null) {
+            if (!dataAnggota.containsKey(anggota.getNpm())) {
+                dataAnggota.put(anggota.getNpm(), anggota);
+                System.out.println("Anggota berhasil ditambahkan.");
+            } else {
+                System.out.println("NPM sudah terdaftar.");
+            }
+        }
+    }
+
+    // Mencari anggota berdasarkan NPM
     public Anggota cariAnggota(String npm) {
         return dataAnggota.get(npm);
     }
 
+    // Mengambil anggota berdasarkan NPM
     public Anggota getAnggota(String npm) {
         return dataAnggota.get(npm);
     }
 
-    public void lihatSemuaAnggota() {
-        System.out.println("\n=== DAFTAR ANGGOTA ===");
+    // Mengambil seluruh anggota untuk GUI
+    public ArrayList<Anggota> getDaftarAnggota() {
+        return new ArrayList<>(dataAnggota.values());
+    }
 
+    // Menampilkan seluruh anggota melalui console
+    public void lihatSemuaAnggota() {
         if (dataAnggota.isEmpty()) {
             System.out.println("Belum ada anggota.");
             return;
@@ -201,11 +200,84 @@ public class Perpustakaan {
         }
     }
 
-    public Novel getNovelInt(int index) {
-        return daftarNovel.get(index);
+    // Mengambil informasi anggota untuk GUI
+    public String getSemuaAnggotaTeks() {
+        if (dataAnggota.isEmpty()) {
+            return "Belum ada anggota.";
+        }
+
+        StringBuilder hasil = new StringBuilder();
+
+        for (Anggota anggota : dataAnggota.values()) {
+            hasil.append("NPM: ")
+                    .append(anggota.getNpm())
+                    .append("\nNama: ")
+                    .append(anggota.getNama())
+                    .append("\nEmail: ")
+                    .append(anggota.getEmail())
+                    .append("\n\n");
+        }
+
+        return hasil.toString();
     }
 
-    public int getJumlahNovel() {
-        return daftarNovel.size();
+    // Menyimpan data perpustakaan
+    public void simpanDataKeFile() {
+        try (ObjectOutputStream output =
+                new ObjectOutputStream(new FileOutputStream(FILE_DATA))) {
+
+            output.writeObject(daftarNovel);
+            output.writeObject(dataAnggota);
+
+            System.out.println("Data berhasil disimpan.");
+
+        } catch (IOException e) {
+            System.out.println("Gagal menyimpan data: " + e.getMessage());
+        }
+    }
+
+    // Memuat data perpustakaan
+    @SuppressWarnings("unchecked")
+    public void muatDataDariFile() {
+        try (ObjectInputStream input =
+                new ObjectInputStream(new FileInputStream(FILE_DATA))) {
+
+            daftarNovel = (ArrayList<Novel>) input.readObject();
+            dataAnggota = (HashMap<String, Anggota>) input.readObject();
+
+            System.out.println("Data berhasil dimuat.");
+
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("Belum ada data tersimpan atau gagal memuat data.");
+        }
+    }
+
+    // Membaca log transaksi untuk console
+    public void bacaLogTransaksi() {
+        System.out.println(bacaLogTransaksiTeks());
+    }
+
+    // Membaca log transaksi untuk GUI
+    public String bacaLogTransaksiTeks() {
+        StringBuilder hasil = new StringBuilder();
+
+        try (BufferedReader reader =
+                new BufferedReader(new FileReader(FILE_LOG))) {
+
+            String baris;
+
+            while ((baris = reader.readLine()) != null) {
+                hasil.append(baris).append("\n");
+            }
+
+        } catch (IOException e) {
+            return "Belum ada transaksi peminjaman.";
+        }
+
+        if (hasil.length() == 0) {
+            return "Belum ada transaksi peminjaman.";
+        }
+
+        return hasil.toString();
     }
 }

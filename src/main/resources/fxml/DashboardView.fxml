@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="1020" prefHeight="700"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.smkn.DashboardController">
+
+    <fx:define>
+        <ToggleGroup fx:id="tgJenisNovel"/>
+    </fx:define>
+
+    <!-- HEADER ATAS -->
+    <top>
+        <HBox spacing="14" alignment="CENTER_LEFT" style="-fx-background-color: #1f3a5f;">
+            <padding>
+                <Insets top="14" right="20" bottom="14" left="20"/>
+            </padding>
+            <Label text="SMKN - DASHBOARD NOVEL"
+                   style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblPetugasHeader" text="Petugas: admin"
+                   style="-fx-text-fill: #e2e8f0; -fx-font-size: 13px;"/>
+            <Button text="Logout" onAction="#handleLogout"
+                    style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 4;"/>
+        </HBox>
+    </top>
+
+    <!-- PANEL KIRI (KONTROL & RINGKASAN) -->
+    <left>
+        <VBox spacing="12" prefWidth="220"
+              style="-fx-background-color: #eef2f6; -fx-border-color: #cbd5e1; -fx-border-width: 0 1 0 0;">
+            <padding>
+                <Insets top="18" right="16" bottom="18" left="16"/>
+            </padding>
+
+            <Label text="PANEL KONTROL"
+                   style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+
+            <VBox spacing="4">
+                <Label fx:id="lblNamaPerpus" text="Nama: Koleksi Novel Lavender"
+                       wrapText="true" style="-fx-font-size: 12px; -fx-text-fill: #334155;"/>
+                <Label fx:id="lblTotalNovelPanel" text="Total Novel : 0"
+                       style="-fx-font-size: 12px; -fx-text-fill: #334155;"/>
+                <Label fx:id="lblTotalAnggotaPanel" text="Total Anggota : 0"
+                       style="-fx-font-size: 12px; -fx-text-fill: #334155;"/>
+            </VBox>
+
+            <VBox spacing="8">
+                <padding>
+                    <Insets top="6"/>
+                </padding>
+                <Button fx:id="btnSimpanData" text="Simpan Data (.dat)" maxWidth="Infinity"
+                        onAction="#handleSimpanData"
+                        style="-fx-background-color: #e2e8f0; -fx-text-fill: #0f172a; -fx-border-color: #94a3b8; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+                <Button text="Muat Ulang Daftar" maxWidth="Infinity"
+                        onAction="#handleMuatUlang"
+                        style="-fx-background-color: #e2e8f0; -fx-text-fill: #0f172a; -fx-border-color: #94a3b8; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+            </VBox>
+
+            <Label text="Tip: Klik ganda area daftar novel untuk melihat detail."
+                   wrapText="true"
+                   style="-fx-font-size: 11px; -fx-text-fill: #64748b;"/>
+        </VBox>
+    </left>
+
+    <!-- AREA UTAMA KANAN -->
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-background-color: #ffffff;">
+
+            <!-- TAB 1: MANAJEMEN NOVEL -->
+            <Tab text="Manajemen Novel">
+                <ScrollPane fitToWidth="true" style="-fx-background-color: #ffffff;">
+                    <VBox spacing="10" style="-fx-background-color: #ffffff;">
+                        <padding>
+                            <Insets top="18" right="24" bottom="18" left="24"/>
+                        </padding>
+
+                        <Label text="Tambah Koleksi Novel Baru"
+                               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0f172a;"/>
+
+                        <GridPane hgap="12" vgap="8">
+                            <Label text="Jenis Novel:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                            <HBox spacing="12" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <RadioButton fx:id="rbNovelFisik" text="Novel Fisik" selected="true"
+                                             toggleGroup="$tgJenisNovel" onAction="#handlePilihJenisNovel"/>
+                                <RadioButton fx:id="rbNovelDigital" text="Novel Digital"
+                                             toggleGroup="$tgJenisNovel" onAction="#handlePilihJenisNovel"/>
+                                <RadioButton fx:id="rbNovelAudio" text="Novel Audio"
+                                             toggleGroup="$tgJenisNovel" onAction="#handlePilihJenisNovel"/>
+                            </HBox>
+
+                            <Label text="Judul Novel:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                            <VBox spacing="2" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <TextField fx:id="tfJudul" promptText="Contoh: Laskar Pelangi" prefWidth="320"/>
+                                <Label fx:id="lblErrorJudul" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+                            </VBox>
+
+                            <Label text="Penulis:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                            <VBox spacing="2" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                <TextField fx:id="tfPenulis" promptText="Nama penulis" prefWidth="320"/>
+                                <Label fx:id="lblErrorPenulis" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+                            </VBox>
+
+                            <Label text="Genre:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                            <VBox spacing="2" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                <ComboBox fx:id="cbGenre" promptText="Pilih genre" prefWidth="320"/>
+                                <Label fx:id="lblErrorGenre" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+                            </VBox>
+
+                            <Label text="Tahun Terbit:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                            <VBox spacing="2" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                                <TextField fx:id="tfTahun" promptText="Contoh: 2024"
+                                           onKeyPressed="#handleKeyFormNovel" prefWidth="320"/>
+                                <Label fx:id="lblErrorTahun" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+                            </VBox>
+
+                            <Label fx:id="lblDetail1" text="Jumlah Halaman:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                            <VBox spacing="2" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                                <TextField fx:id="tfDetail1" promptText="Contoh: 250" prefWidth="320"/>
+                                <Label fx:id="lblErrorDetail1" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+                            </VBox>
+
+                            <Label fx:id="lblDetail2" text="Kondisi:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                            <VBox spacing="2" GridPane.columnIndex="1" GridPane.rowIndex="6">
+                                <TextField fx:id="tfDetail2" promptText="Contoh: Baik" prefWidth="320"/>
+                                <Label fx:id="lblErrorDetail2" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+                            </VBox>
+
+                            <CheckBox fx:id="chkKonfirmasiNovel" text="Saya memastikan data novel sudah benar."
+                                      GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
+                            <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="8">
+                                <Button fx:id="btnTambahNovel" text="Tambah Novel"
+                                        onAction="#handleAksiNovel"
+                                        style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 4;"/>
+                                <Button fx:id="btnResetNovel" text="Reset Form"
+                                        onAction="#handleAksiNovel"
+                                        style="-fx-background-color: #e2e8f0; -fx-text-fill: #1e293b; -fx-background-radius: 4;"/>
+                                <Button text="Cari Judul" onAction="#handleCariJudul"/>
+                                <Button text="Info Novel" onAction="#handleInfoNovel"/>
+                            </HBox>
+                        </GridPane>
+
+                        <Label fx:id="lblStatusForm" style="-fx-font-size: 12px; -fx-text-fill: #475569;"/>
+
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Label text="Cari Novel:" style="-fx-font-weight: bold;"/>
+                            <TextField fx:id="tfCariNovel" promptText="Ketik judul atau penulis untuk Live Search..."
+                                       onKeyReleased="#handleLiveSearch" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+
+                        <ListView fx:id="lvNovel" prefHeight="190" onMouseClicked="#handleKlikDaftarNovel"
+                                  style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;"/>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- TAB 2: MANAJEMEN ANGGOTA -->
+            <Tab text="Manajemen Anggota">
+                <HBox spacing="20">
+                    <padding>
+                        <Insets top="18" right="20" bottom="18" left="20"/>
+                    </padding>
+
+                    <VBox spacing="8" prefWidth="340">
+                        <Label text="Pendaftaran Anggota"
+                               style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+
+                        <Label text="NPM"/>
+                        <TextField fx:id="tfNpm" promptText="Masukkan NPM"/>
+                        <Label fx:id="lblErrorNpm" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                        <Label text="Nama Anggota"/>
+                        <TextField fx:id="tfNamaAnggota" promptText="Masukkan nama anggota"/>
+                        <Label fx:id="lblErrorNamaAnggota" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                        <CheckBox fx:id="chkSetujuAturan" text="Saya menyetujui aturan perpustakaan."/>
+                        <Label fx:id="lblErrorSetuju" style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                        <HBox spacing="10">
+                            <Button fx:id="btnTambahAnggota" text="Daftar Anggota"
+                                    onAction="#handleAksiAnggota"
+                                    style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                            <Button fx:id="btnResetAnggota" text="Reset Form"
+                                    onAction="#handleAksiAnggota"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="Daftar Anggota"
+                               style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+                        <ListView fx:id="lvAnggota" VBox.vgrow="ALWAYS"/>
+                    </VBox>
+                </HBox>
+            </Tab>
+
+            <!-- TAB 3: PEMINJAMAN DAN LOG -->
+            <Tab text="Peminjaman dan Log">
+                <VBox spacing="12">
+                    <padding>
+                        <Insets top="18" right="20" bottom="18" left="20"/>
+                    </padding>
+
+                    <Label text="Form Peminjaman Novel"
+                           style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="NPM Anggota" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <TextField fx:id="tfNpmPinjam" promptText="Masukkan NPM anggota"
+                                   prefWidth="260" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                        <Label text="Pilih Novel" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <ComboBox fx:id="cbPilihNovel" promptText="Pilih novel"
+                                  prefWidth="320" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                        <Button fx:id="btnProsesPinjam" text="Proses Peminjaman"
+                                onAction="#handleProsesPinjam"
+                                style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;"
+                                GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    </GridPane>
+
+                    <Separator/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Log Transaksi" style="-fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+                        <Button fx:id="btnMuatLog" text="Muat Log Transaksi" onAction="#handleMuatLog"/>
+                    </HBox>
+
+                    <TextArea fx:id="taLogTransaksi" editable="false" wrapText="true"
+                              VBox.vgrow="ALWAYS"
+                              style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;"/>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <!-- FOOTER STATUS BAR -->
+    <bottom>
+        <HBox spacing="15" alignment="CENTER_LEFT"
+              style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-border-width: 1 0 0 0;">
+            <padding>
+                <Insets top="8" right="16" bottom="8" left="16"/>
+            </padding>
+            <Label fx:id="lblStatusBar" text="Status: Siap"
+                   style="-fx-font-size: 12px; -fx-text-fill: #334155;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblStatistik" text="Novel: 0 | Anggota: 0"
+                   style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

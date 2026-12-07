@@ -5,6 +5,7 @@
 package com.mycompany.smkn;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 /**
  *
  * @author Naila Salsa
@@ -16,6 +17,12 @@ public abstract class Novel implements Serializable{
     private String penulis;
     private String genre;
     private int tahunTerbit;
+    
+    // Atribut tambahan untuk Form Input
+    private String kategori = "Umum";
+    private LocalDate tanggalMasuk;
+    private String sinopsis = "-";
+    private boolean tersedia = true;
 
     public static int totalNovelBerhasilDibuat = 0;
 
@@ -94,5 +101,37 @@ public abstract class Novel implements Serializable{
     
     public void tampilkanKategori() {
         System.out.println("Kategori: Koleksi Novel");
+    }
+    
+    public String getKategori() {
+    return kategori;
+    }
+
+    public void setKategori(String kategori) {
+        this.kategori = kategori;
+    }
+
+    public LocalDate getTanggalMasuk() {
+        return tanggalMasuk;
+    }
+    
+    public void setTanggalMasuk(LocalDate tanggalMasuk) {
+        this.tanggalMasuk = tanggalMasuk;
+    }
+
+    public String getSinopsis() {
+        return (sinopsis == null || sinopsis.isBlank()) ? "-" : sinopsis;
+    }
+
+    public void setSinopsis(String sinopsis) {
+        this.sinopsis = sinopsis;
+    }
+
+    public boolean isTersedia() {
+        return tersedia;
+    }
+
+    public void setTersedia(boolean tersedia) {
+        this.tersedia = tersedia;
     }
 }
