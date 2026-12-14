@@ -2,12 +2,17 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.smkn;
+package com.mycompany.smkn.model;
 
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.FileReader;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Scanner;
 
 /**
  *
@@ -34,14 +39,6 @@ public class Perpustakaan {
         muatDataDariFile();
     }
 
-    // Membuka perpustakaan
-    public void bukaPerpustakaan() {
-        System.out.println("================================");
-        System.out.println("  " + namaPerpustakaan);
-        System.out.println("================================");
-        System.out.println("Perpustakaan berhasil dibuka.");
-    }
-
     // Mengambil nama perpustakaan
     public String getNamaPerpustakaan() {
         return namaPerpustakaan;
@@ -61,7 +58,6 @@ public class Perpustakaan {
     public void tambahNovel(Novel novel) {
         if (novel != null) {
             daftarNovel.add(novel);
-            System.out.println("Novel berhasil ditambahkan.");
         }
     }
 
@@ -75,7 +71,7 @@ public class Perpustakaan {
 
     // Mengambil seluruh daftar novel
     public ArrayList<Novel> getDaftarNovel() {
-        return daftarNovel;
+        return new ArrayList<>(daftarNovel);
     }
 
     // Menampilkan seluruh novel melalui console
@@ -91,7 +87,8 @@ public class Perpustakaan {
         }
     }
 
-    // Mengambil seluruh informasi novel untuk GUI
+    // Mengambil informasi novel dalam bentuk teks
+    // Dipertahankan untuk kompatibilitas dengan Controller lama
     public String getSemuaNovelTeks() {
         if (daftarNovel.isEmpty()) {
             return "Belum ada novel yang terdaftar.";
@@ -109,13 +106,13 @@ public class Perpustakaan {
         return hasil.toString();
     }
 
-    // Pencarian novel secara langsung
+    // Pencarian novel berdasarkan judul atau penulis
     public String cariNovelLiveTeks(String kataKunci) {
-        StringBuilder hasil = new StringBuilder();
-
         if (kataKunci == null || kataKunci.trim().isEmpty()) {
             return getSemuaNovelTeks();
         }
+
+        StringBuilder hasil = new StringBuilder();
 
         for (Novel novel : daftarNovel) {
             if (novel.getJudul().toLowerCase()
@@ -162,13 +159,9 @@ public class Perpustakaan {
 
     // Menambahkan anggota
     public void tambahAnggota(Anggota anggota) {
-        if (anggota != null) {
-            if (!dataAnggota.containsKey(anggota.getNpm())) {
-                dataAnggota.put(anggota.getNpm(), anggota);
-                System.out.println("Anggota berhasil ditambahkan.");
-            } else {
-                System.out.println("NPM sudah terdaftar.");
-            }
+        if (anggota != null
+                && !dataAnggota.containsKey(anggota.getNpm())) {
+            dataAnggota.put(anggota.getNpm(), anggota);
         }
     }
 
@@ -182,7 +175,7 @@ public class Perpustakaan {
         return dataAnggota.get(npm);
     }
 
-    // Mengambil seluruh anggota untuk GUI
+    // Mengambil seluruh anggota
     public ArrayList<Anggota> getDaftarAnggota() {
         return new ArrayList<>(dataAnggota.values());
     }
@@ -200,7 +193,8 @@ public class Perpustakaan {
         }
     }
 
-    // Mengambil informasi anggota untuk GUI
+    // Mengambil informasi anggota dalam bentuk teks
+    // Dipertahankan untuk kompatibilitas dengan Controller lama
     public String getSemuaAnggotaTeks() {
         if (dataAnggota.isEmpty()) {
             return "Belum ada anggota.";
@@ -224,7 +218,8 @@ public class Perpustakaan {
     // Menyimpan data perpustakaan
     public void simpanDataKeFile() {
         try (ObjectOutputStream output =
-                new ObjectOutputStream(new FileOutputStream(FILE_DATA))) {
+                new ObjectOutputStream(
+                        new FileOutputStream(FILE_DATA))) {
 
             output.writeObject(daftarNovel);
             output.writeObject(dataAnggota);
@@ -232,7 +227,8 @@ public class Perpustakaan {
             System.out.println("Data berhasil disimpan.");
 
         } catch (IOException e) {
-            System.out.println("Gagal menyimpan data: " + e.getMessage());
+            System.out.println(
+                    "Gagal menyimpan data: " + e.getMessage());
         }
     }
 
@@ -240,24 +236,32 @@ public class Perpustakaan {
     @SuppressWarnings("unchecked")
     public void muatDataDariFile() {
         try (ObjectInputStream input =
-                new ObjectInputStream(new FileInputStream(FILE_DATA))) {
+                new ObjectInputStream(
+                        new FileInputStream(FILE_DATA))) {
 
-            daftarNovel = (ArrayList<Novel>) input.readObject();
-            dataAnggota = (HashMap<String, Anggota>) input.readObject();
+            ArrayList<Novel> novelTersimpan =
+                    (ArrayList<Novel>) input.readObject();
+
+            HashMap<String, Anggota> anggotaTersimpan =
+                    (HashMap<String, Anggota>) input.readObject();
+
+            daftarNovel = novelTersimpan;
+            dataAnggota = anggotaTersimpan;
 
             System.out.println("Data berhasil dimuat.");
 
         } catch (IOException | ClassNotFoundException e) {
-            System.out.println("Belum ada data tersimpan atau gagal memuat data.");
+            System.out.println(
+                    "Belum ada data tersimpan atau gagal memuat data.");
         }
     }
 
-    // Membaca log transaksi untuk console
+    // Membaca log transaksi
     public void bacaLogTransaksi() {
         System.out.println(bacaLogTransaksiTeks());
     }
 
-    // Membaca log transaksi untuk GUI
+    // Mengambil isi log transaksi
     public String bacaLogTransaksiTeks() {
         StringBuilder hasil = new StringBuilder();
 

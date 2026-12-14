@@ -4,6 +4,9 @@
 
 package com.mycompany.smkn;
 
+import com.mycompany.smkn.controller.DashboardController;
+import com.mycompany.smkn.model.*;
+import com.mycompany.smkn.view.DialogHelper;
 import java.io.IOException;
 import java.net.URL;
 import javafx.application.Application;
@@ -12,14 +15,9 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
 /**
@@ -41,61 +39,28 @@ public class SMKN extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        stageUtama = primaryStage;
+        this.stageUtama = primaryStage;
+        this.perpusNovel = new Perpustakaan("Koleksi Novel Lavender");
 
-        // Membuat objek perpustakaan
-        perpusNovel = new Perpustakaan("Koleksi Novel Lavender");
-        perpusNovel.bukaPerpustakaan();
-
-        // Menambahkan data contoh jika koleksi masih kosong
         if (perpusNovel.getJumlahNovel() == 0) {
             try {
                 perpusNovel.tambahNovel(
-                        new NovelFisik(
-                                "Laskar Pelangi",
-                                "Andrea Hirata",
-                                "Fiksi",
-                                2005,
-                                529,
-                                "Baik"
-                        )
+                        new NovelFisik("Laskar Pelangi", "Andrea Hirata", "Fiksi", 2005, 529, "Baik")
                 );
-
                 perpusNovel.tambahNovel(
-                        new NovelDigital(
-                                "Bumi",
-                                "Tere Liye",
-                                "Fantasi",
-                                2014,
-                                "PDF",
-                                5.5
-                        )
+                        new NovelDigital("Bumi", "Tere Liye", "Fantasi", 2014, "PDF", 5.5)
                 );
-
                 perpusNovel.tambahNovel(
-                        new NovelAudio(
-                                "Negeri 5 Menara",
-                                "Ahmad Fuadi",
-                                "Inspiratif",
-                                2009,
-                                300,
-                                "Narator SMKN"
-                        )
+                        new NovelAudio("Negeri 5 Menara", "Ahmad Fuadi", "Inspiratif", 2009, 300, "Narator SMKN")
                 );
-
                 perpusNovel.simpanDataKeFile();
             } catch (Exception e) {
-                System.out.println(
-                        "Gagal menambahkan data novel: "
-                        + e.getMessage()
-                );
+                System.out.println("Gagal menambahkan data novel: " + e.getMessage());
             }
         }
 
-        // Membuat halaman login
         buatSceneLogin();
 
-        // Pengaturan Stage Login
         stageUtama.setTitle("SMKN - Login Petugas");
         stageUtama.setScene(sceneLogin);
         stageUtama.setWidth(760);
@@ -105,15 +70,9 @@ public class SMKN extends Application {
         stageUtama.setResizable(false);
         stageUtama.centerOnScreen();
 
-        // Menyimpan data ketika aplikasi ditutup
         stageUtama.setOnCloseRequest(event -> perpusNovel.simpanDataKeFile());
-
         stageUtama.show();
     }
-
-    // =================================
-    // SCENE LOGIN (GAYA SMART LIBRARY)
-    // =================================
 
     private void buatSceneLogin() {
         Label labelJudul = new Label("SMKN KOLEKSI NOVEL");
@@ -235,22 +194,18 @@ public class SMKN extends Application {
         sceneLogin = new Scene(layoutLogin, 760, 540);
     }
 
-    // =================================
-    // MEMBUKA DASHBOARD DENGAN FXML
-    // =================================
-
     private void bukaDashboard(String namaPetugas) {
         try {
-            URL lokasiFXML = SMKN.class.getResource(
-                    "/com/mycompany/smkn/DashboardView.fxml"
-            );
+            URL lokasiFXML = SMKN.class.getResource("/com/mycompany/smkn/DashboardView.fxml");
+            if (lokasiFXML == null) {
+                lokasiFXML = SMKN.class.getResource("/fxml/DashboardView.fxml");
+            }
 
             System.out.println("Lokasi FXML: " + lokasiFXML);
 
             if (lokasiFXML == null) {
                 throw new IOException(
-                        "DashboardView.fxml tidak ditemukan. "
-                        + "Periksa lokasi file FXML."
+                        "DashboardView.fxml tidak ditemukan. Periksa lokasi file FXML."
                 );
             }
 
@@ -258,11 +213,7 @@ public class SMKN extends Application {
             Parent root = loader.load();
 
             DashboardController controller = loader.getController();
-            controller.initData(
-                    perpusNovel,
-                    namaPetugas,
-                    this::kembaliKeLogin
-            );
+            controller.initData(perpusNovel, namaPetugas, this::kembaliKeLogin);
 
             sceneDashboard = new Scene(root, 1020, 700);
 
@@ -270,7 +221,6 @@ public class SMKN extends Application {
             stageUtama.setScene(sceneDashboard);
             stageUtama.setResizable(true);
             stageUtama.centerOnScreen();
-
         } catch (Exception e) {
             DialogHelper.tampilkanError(
                     "Kesalahan Dashboard",
@@ -280,10 +230,6 @@ public class SMKN extends Application {
             e.printStackTrace();
         }
     }
-
-    // =================================
-    // KEMBALI KE LOGIN
-    // =================================
 
     private void kembaliKeLogin() {
         perpusNovel.simpanDataKeFile();
@@ -298,10 +244,6 @@ public class SMKN extends Application {
         fieldPassword.clear();
         labelPesan.setText("");
     }
-
-    // =================================
-    // MAIN
-    // =================================
 
     public static void main(String[] args) {
         launch(args);

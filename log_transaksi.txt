@@ -1,1 +1,10 @@
 Peminjam: Ezy | NPM: 2517051010 | Novel: Musik
+===== TRANSAKSI PEMINJAMAN =====
+Tanggal       : 2026-12-14
+NPM           : 2517051080
+Nama Anggota  : Zahra
+Judul Novel   : Negeri 5 Menara
+Penulis       : Ahmad Fuadi
+Status        : Berhasil dipinjam
+================================
+

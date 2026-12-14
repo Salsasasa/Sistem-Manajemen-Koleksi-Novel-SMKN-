@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.smkn;
+package com.mycompany.smkn.model;
 
 import java.io.Serializable;
 import java.time.LocalDate;
@@ -91,7 +91,10 @@ public abstract class Novel implements Serializable{
     
     public String getInfoTeks() {
         return String.format(
-            "Judul          : %s\n" + "Penulis        : %s\n" + "Genre          : %s\n" + "Tahun Terbit   : %d\n",
+            "Judul          : %s\n" + 
+            "Penulis        : %s\n" + 
+            "Genre          : %s\n" + 
+            "Tahun Terbit   : %d\n",
             this.judul,
             this.penulis,
             this.genre,

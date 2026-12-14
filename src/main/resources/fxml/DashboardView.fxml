@@ -7,11 +7,7 @@
 <BorderPane prefWidth="1020" prefHeight="700"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.mycompany.smkn.DashboardController">
-
-    <fx:define>
-        <ToggleGroup fx:id="tgJenisNovel"/>
-    </fx:define>
+            fx:controller="com.mycompany.smkn.controller.DashboardController">
 
     <!-- HEADER ATAS -->
     <top>
@@ -86,11 +82,11 @@
                             <Label text="Jenis Novel:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
                             <HBox spacing="12" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="0">
                                 <RadioButton fx:id="rbNovelFisik" text="Novel Fisik" selected="true"
-                                             toggleGroup="$tgJenisNovel" onAction="#handlePilihJenisNovel"/>
+                                             onAction="#handlePilihJenisNovel"/>
                                 <RadioButton fx:id="rbNovelDigital" text="Novel Digital"
-                                             toggleGroup="$tgJenisNovel" onAction="#handlePilihJenisNovel"/>
+                                             onAction="#handlePilihJenisNovel"/>
                                 <RadioButton fx:id="rbNovelAudio" text="Novel Audio"
-                                             toggleGroup="$tgJenisNovel" onAction="#handlePilihJenisNovel"/>
+                                             onAction="#handlePilihJenisNovel"/>
                             </HBox>
 
                             <Label text="Judul Novel:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>

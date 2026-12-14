@@ -2,15 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.smkn;
+package com.mycompany.smkn.view;
 
 import java.util.List;
 import java.util.Optional;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Alert.AlertType;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.ChoiceDialog;
-import javafx.scene.control.TextInputDialog;
+import javafx.scene.control.*;
 /**
  *
  * @author Naila Salsa
@@ -71,6 +67,10 @@ public class DialogHelper {
     // Dialog untuk memilih salah satu pilihan
     public static Optional<String> tampilkanPilihan(
             String judul, String pesan, String... pilihan) {
+
+        if (pilihan == null || pilihan.length == 0) {
+            return Optional.empty();
+        }
 
         ChoiceDialog<String> dialog =
                 new ChoiceDialog<>(pilihan[0], pilihan);
